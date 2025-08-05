@@ -20,7 +20,7 @@
   ],
   "packageManager": "pnpm@10.7.0",
   "scripts": {
-    "build": "rm -rf dist && tsc && shx chmod +x dist/*.js",
+    "build": "tsc && shx chmod +x dist/*.js",
     "watch": "nodemon --watch . --ext ts,json --exec pnpm run build",
     "inspector": "npx @modelcontextprotocol/inspector@0.9 node ./dist/index.js",
     "build:inspector": "pnpm run build && pnpm run inspector",
@@ -35,7 +35,8 @@
     "prepublishOnly": "pnpm run build && pnpm run test:run",
     "bump:patch": "pnpm version patch --no-git-tag-version",
     "bump:minor": "pnpm version minor --no-git-tag-version",
-    "bump:major": "pnpm version major --no-git-tag-version"
+    "bump:major": "pnpm version major --no-git-tag-version",
+    "prepare": "npm run build"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.15.1",
